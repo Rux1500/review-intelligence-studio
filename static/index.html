@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover" />
+  <title>Review Intelligence Studio — customer feedback analytics</title>
+  <meta name="description" content="AI-style customer review intelligence dashboard for local businesses: sentiment, themes, priorities, recommendations." />
+  <meta property="og:title" content="Review Intelligence Studio" />
+  <meta property="og:description" content="Turn messy reviews into operational priorities." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="/static/styles.css?v=20260505-locale2" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="grid-lines" aria-hidden="true"></div>
+  <div class="shell">
+    <header class="hero">
+      <div class="mesh" aria-hidden="true"></div>
+      <nav>
+        <a class="brand" href="#top" aria-label="Review Intelligence Studio">
+          <span class="brand-mark">ri</span>
+          <span>review · intelligence · studio</span>
+        </a>
+        <div class="nav-actions">
+          <button class="nav-btn" id="langToggle" type="button">RU</button>
+          <button class="nav-btn" id="themeToggle" type="button" aria-label="Toggle theme">☀</button>
+          <span class="status" id="status">live demo</span>
+        </div>
+      </nav>
+
+      <section id="top" class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot dot-mint"></span><span data-i18n="eyebrow">Local business intelligence</span></p>
+          <h1><span data-i18n="heroTitleA">Turn messy reviews into</span> <span class="text-gradient-vc" data-i18n="heroTitleB">clear priorities.</span></h1>
+          <p class="subtitle" data-i18n="heroSubtitle">A premium analytics dashboard that converts customer feedback into sentiment, recurring themes, location risk and operational recommendations.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#dashboard" data-i18n="viewDashboard">View dashboard</a>
+            <a class="button" href="/docs" target="_blank" rel="noreferrer" data-i18n="apiDocs">API docs</a>
+          </div>
+        </div>
+        <aside class="score-card">
+          <p class="eyebrow" data-i18n="healthScore">Customer health</p>
+          <strong id="healthScore">--</strong>
+          <span id="healthLabel">Loading</span>
+          <div class="score-track"><span id="healthFill"></span></div>
+          <p class="muted" data-i18n="healthHint">Composite score from rating, promoters and negative review pressure.</p>
+        </aside>
+      </section>
+    </header>
+
+    <main id="dashboard">
+      <section class="stats" id="stats"></section>
+
+      <section class="workspace">
+        <article class="card span-7">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" data-i18n="themeMap">Theme map</p>
+              <h2 data-i18n="whatToFix">What to fix first</h2>
+            </div>
+            <select class="select" id="priorityFilter" title="Priority filter">
+              <option value="all" data-i18n="allPriorities">All priorities</option>
+              <option value="fix now" data-i18n="fixNow">Fix now</option>
+              <option value="improve" data-i18n="improve">Improve</option>
+              <option value="monitor" data-i18n="monitor">Monitor</option>
+            </select>
+          </div>
+          <div class="theme-list" id="themes"></div>
+        </article>
+
+        <article class="card span-5">
+          <p class="eyebrow" data-i18n="locations">Locations</p>
+          <h2 data-i18n="branchHealth">Branch health</h2>
+          <div class="location-list" id="locations"></div>
+        </article>
+
+        <article class="card span-6">
+          <p class="eyebrow" data-i18n="sentiment">Sentiment</p>
+          <h2 data-i18n="reviewMix">Review mix</h2>
+          <div class="sentiment-grid" id="sentiment"></div>
+        </article>
+
+        <article class="card span-6 accent-card">
+          <p class="eyebrow" data-i18n="recommendations">Recommendations</p>
+          <h2 data-i18n="operatorPlaybook">Operator playbook</h2>
+          <div class="recommendations" id="recommendations"></div>
+        </article>
+      </section>
+
+      <section class="card analyzer-card">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="singleReview">Single review analyzer</p>
+            <h2 data-i18n="pasteFeedback">Paste fresh feedback</h2>
+          </div>
+          <button class="select" id="analyzeBtn" type="button" data-i18n="analyzeBtn">Analyze</button>
+        </div>
+        <div class="analyzer-grid">
+          <label>
+            <span data-i18n="rating">Rating</span>
+            <select id="manualRating" class="input">
+              <option value="5">5</option>
+              <option value="4">4</option>
+              <option value="3">3</option>
+              <option value="2">2</option>
+              <option value="1">1</option>
+            </select>
+          </label>
+          <label class="text-field">
+            <span data-i18n="reviewText">Review text</span>
+            <textarea id="manualText" class="input" rows="4">Service was friendly, but the queue was very slow and my cappuccino arrived cold.</textarea>
+          </label>
+          <div class="analysis-result" id="analysisResult"></div>
+        </div>
+      </section>
+
+      <section class="card reviews-card">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="rawSignals">Raw signals</p>
+            <h2 data-i18n="latestReviews">Latest reviews</h2>
+          </div>
+          <select class="select" id="sentimentFilter">
+            <option value="all" data-i18n="allSentiments">All sentiments</option>
+            <option value="positive" data-i18n="positive">Positive</option>
+            <option value="mixed" data-i18n="mixed">Mixed</option>
+            <option value="negative" data-i18n="negative">Negative</option>
+          </select>
+        </div>
+        <div class="review-list" id="reviews"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span class="brand-foot"><span class="brand-mark">ri</span><span>© <span id="year"></span> · review intelligence studio</span></span>
+      <span class="footer-meta">FastAPI · scoring engine · vanilla JS</span>
+    </footer>
+  </div>
+
+  <script id="initial-data" type="application/json">__INITIAL_DATA__</script>
+  <script src="/static/app.js?v=20260505-locale2"></script>
+</body>
+</html>
